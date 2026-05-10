@@ -1,0 +1,19 @@
+{
+  "name": "futa-cgpa-calculator",
+  "version": "2.0.0",
+  "description": "FUTA CGPA Calculator — Nigerian University GPA Calculator built by TESTYTECH",
+  "scripts": {
+    "dev": "vite --port 3000",
+    "build": "vite build",
+    "preview": "vite preview --port 5000"
+  },
+  "author": "TESTYTECH",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.2",
+    "chart.js": "^4.4.0"
+  }
+}
