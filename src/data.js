@@ -49,7 +49,27 @@ export const FAQS = [
   },
   { 
     q: 'How can I save a backup of my results?', 
-    a: 'To keep a permanent copy, use the "Export PDF" button located in the top navigation bar. This will format your entire academic history into a clean, printable document that you can save as a PDF for your personal records.' 
+    a: 'To keep a permanent copy, use the "Export" button located in the top navigation bar. This will format your entire academic history into a clean, printable document that you can save as a PDF for your personal records.' 
+  },
+  {
+    q: 'How do carryovers affect my CGPA?',
+    a: 'When you fail a course (score below 40 or 45 depending on the university), it results in 0 Quality Points for that course, but the Credit Units are still added to your Total Credit Units. When you retake the course, the new Credit Units and new Quality Points are added again to your cumulative totals. This is why carryovers significantly reduce your CGPA.'
+  },
+  {
+    q: 'Are SIWES and IT graded?',
+    a: 'Yes! In FUTA and most universities, the Student Industrial Work Experience Scheme (SIWES) or IT is heavily weighted—often carrying up to 6 or 15 credit units depending on the duration. Securing an A in your IT semester can cause a massive positive spike in your CGPA.'
+  },
+  {
+    q: 'What is the Dean\'s List?',
+    a: 'The Dean\'s List is a prestigious academic award given to students who achieve an exceptional GPA (usually 4.00 or 4.50 and above) in a single academic year. Maintaining First Class or strong Second Class Upper grades consistently will usually qualify you.'
+  },
+  {
+    q: 'Can I delete a saved semester if I made a mistake?',
+    a: 'Absolutely. You can navigate to any saved semester via the tabs and use the "Clear Semester" button to delete it completely. The calculator will automatically recalculate your CGPA across the remaining semesters.'
+  },
+  {
+    q: 'Does this calculator round up my CGPA?',
+    a: 'The calculator displays your CGPA to two decimal places without altering the mathematical truth of your grades, strictly following standard NUC computational rules. Note that universities typically do not "round up" a 4.49 to a 4.50 for classification purposes.'
   }
 ];
 

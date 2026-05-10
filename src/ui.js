@@ -57,6 +57,8 @@ export function renderNavbar(isDark) {
         <a href="https://github.com/buzzdotsui" target="_blank" style="color:var(--text-secondary)"><i data-lucide="github" style="width:20px;height:20px"></i></a>
         <a href="https://linkedin.com/testimony-owolabi" target="_blank" style="color:var(--text-secondary)"><i data-lucide="linkedin" style="width:20px;height:20px"></i></a>
         <a href="https://testimonyowolabi.pages.dev" target="_blank" style="color:var(--text-secondary)"><i data-lucide="globe" style="width:20px;height:20px"></i></a>
+        <a href="https://x.com/testytech_PR" target="_blank" style="color:var(--text-secondary)"><i data-lucide="twitter" style="width:20px;height:20px"></i></a>
+        <a href="https://wa.me/2348133583097" target="_blank" style="color:var(--text-secondary)"><i data-lucide="phone" style="width:20px;height:20px"></i></a>
       </div>
     </div>
   </div>`;
@@ -288,36 +290,42 @@ export function renderFooter() {
     <!-- Subtle glow behind footer content -->
     <div style="position:absolute;bottom:-100px;left:50%;transform:translateX(-50%);width:600px;height:200px;background:var(--accent-glow);filter:blur(80px);border-radius:50%;pointer-events:none;z-index:0"></div>
     
-    <div class="container" style="position:relative;z-index:1;padding:60px 0 40px">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;text-align:left">
+    <div class="container" style="position:relative;z-index:1;padding:32px 0 16px">
+      <div class="footer-layout">
         <!-- Brand & Description -->
-        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:16px;flex:1;min-width:300px">
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex:1;min-width:280px">
           <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none">
-            <div style="width:40px;height:40px;border-radius:var(--radius-md);background:var(--accent-gradient);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px var(--accent-glow)">
-              <i data-lucide="graduation-cap" style="width:22px;height:22px;color:#fff"></i>
+            <div style="width:36px;height:36px;border-radius:var(--radius-md);background:var(--accent-gradient);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px var(--accent-glow)">
+              <i data-lucide="graduation-cap" style="width:20px;height:20px;color:#fff"></i>
             </div>
-            <span class="font-display gradient-text" style="font-size:1.4rem;font-weight:800;letter-spacing:-0.02em">FUTA CGPA</span>
+            <span class="font-display gradient-text" style="font-size:1.3rem;font-weight:800;letter-spacing:-0.02em">FUTA CGPA</span>
           </a>
-          <p style="font-size:.95rem;color:var(--text-secondary);max-width:400px;line-height:1.7;margin:0">
+          <p style="font-size:.9rem;color:var(--text-secondary);max-width:400px;line-height:1.6;margin:0">
             The most advanced, perfectly accurate, and privacy-first Cumulative Grade Point Average calculator specifically built for Nigerian University students.
           </p>
-          <div style="margin-top:16px;font-size:0.85rem;color:var(--text-faint)">
+          <div style="margin-top:8px;font-size:0.8rem;color:var(--text-faint)">
             <p>&copy; ${new Date().getFullYear()} TESTYTECH. All rights reserved.</p>
           </div>
         </div>
 
         <!-- Social Connect -->
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:16px;flex:1;min-width:300px">
-          <p style="font-size:.8rem;font-weight:700;color:var(--text-primary);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;text-align:right">Connect with the Developer</p>
-          <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-end">
-            <a href="https://github.com/buzzdotsui" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:12px;color:var(--text-secondary);text-decoration:none;font-weight:500;transition:all 0.2s" onmouseover="this.style.color='var(--text-primary)';this.style.transform='translateX(-4px)'" onmouseout="this.style.color='var(--text-secondary)';this.style.transform='translateX(0)'">
-              <span>GitHub</span> <i data-lucide="github" style="width:20px;height:20px"></i>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:1;min-width:280px">
+          <p style="font-size:.8rem;font-weight:700;color:var(--text-primary);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;text-align:right">Connect with the Developer</p>
+          <div style="display:flex;gap:16px;justify-content:flex-end;flex-wrap:wrap">
+            <a href="https://github.com/buzzdotsui" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-medium);color:var(--text-muted);transition:all 0.3s cubic-bezier(.4,0,.2,1)" onmouseover="this.style.color='var(--text-primary)';this.style.borderColor='var(--border-focus)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border-medium)';this.style.transform='translateY(0)';this.style.boxShadow='none'" title="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             </a>
-            <a href="https://linkedin.com/testimony-owolabi" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:12px;color:var(--text-secondary);text-decoration:none;font-weight:500;transition:all 0.2s" onmouseover="this.style.color='#0a66c2';this.style.transform='translateX(-4px)'" onmouseout="this.style.color='var(--text-secondary)';this.style.transform='translateX(0)'">
-              <span>LinkedIn</span> <i data-lucide="linkedin" style="width:20px;height:20px"></i>
+            <a href="https://linkedin.com/testimony-owolabi" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-medium);color:var(--text-muted);transition:all 0.3s cubic-bezier(.4,0,.2,1)" onmouseover="this.style.color='#0a66c2';this.style.borderColor='#0a66c2';this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px rgba(10,102,194,0.2)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border-medium)';this.style.transform='translateY(0)';this.style.boxShadow='none'" title="LinkedIn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
-            <a href="https://testimonyowolabi.pages.dev" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:12px;color:var(--text-secondary);text-decoration:none;font-weight:500;transition:all 0.2s" onmouseover="this.style.color='var(--accent)';this.style.transform='translateX(-4px)'" onmouseout="this.style.color='var(--text-secondary)';this.style.transform='translateX(0)'">
-              <span>Portfolio Website</span> <i data-lucide="globe" style="width:20px;height:20px"></i>
+            <a href="https://testimonyowolabi.pages.dev" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-medium);color:var(--text-muted);transition:all 0.3s cubic-bezier(.4,0,.2,1)" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px var(--accent-glow)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border-medium)';this.style.transform='translateY(0)';this.style.boxShadow='none'" title="Portfolio Website">
+              <i data-lucide="globe" style="width:20px;height:20px"></i>
+            </a>
+            <a href="https://x.com/testytech_PR" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-medium);color:var(--text-muted);transition:all 0.3s cubic-bezier(.4,0,.2,1)" onmouseover="this.style.color='#1DA1F2';this.style.borderColor='#1DA1F2';this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px rgba(29,161,242,0.2)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border-medium)';this.style.transform='translateY(0)';this.style.boxShadow='none'" title="X (Twitter)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://wa.me/2348133583097" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-medium);color:var(--text-muted);transition:all 0.3s cubic-bezier(.4,0,.2,1)" onmouseover="this.style.color='#25D366';this.style.borderColor='#25D366';this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px rgba(37,211,102,0.2)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border-medium)';this.style.transform='translateY(0)';this.style.boxShadow='none'" title="WhatsApp / Call">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
             </a>
           </div>
         </div>

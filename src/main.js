@@ -379,7 +379,69 @@ function bindEvents() {
     }
 
     // Export
-    if (t.closest('#export-btn')) { window.print(); return; }
+    if (t.closest('#export-btn') || t.closest('#mobile-export')) {
+      const savedSemesters = semesters.filter(s => s.saved);
+      if (savedSemesters.length === 0) {
+        showToast('Please save at least one semester before exporting.', 'error');
+        return;
+      }
+      
+      const cgpa = calcCGPA();
+      const cls = getClassification(cgpa);
+      const totalCredits = getTotalCredits();
+      const totalCourses = getTotalCourses();
+      
+      let certDiv = document.getElementById('print-certificate');
+      if (!certDiv) {
+        certDiv = document.createElement('div');
+        certDiv.id = 'print-certificate';
+        certDiv.className = 'print-only';
+        document.body.appendChild(certDiv);
+      }
+      
+      const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      
+      certDiv.innerHTML = `
+        <div style="border: 20px solid var(--accent); padding: 60px; text-align: center; border-radius: 20px; background: #fff; color: #000; box-shadow: inset 0 0 0 10px #fff, inset 0 0 0 15px var(--accent-glow);">
+          <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h1 style="font-family: 'Inter', sans-serif; font-size: 3.5rem; font-weight: 800; color: #111827; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px;">Official CGPA Certificate</h1>
+          <p style="font-size: 1.2rem; color: #4b5563; margin-bottom: 40px; font-weight: 500;">Issued by FUTA CGPA Calculator</p>
+          
+          <p style="font-size: 1.5rem; color: #111827; margin-bottom: 20px;">This is to certify that the user has achieved a Cumulative Grade Point Average of</p>
+          <h2 style="font-size: 6rem; font-weight: 900; color: var(--accent); margin: 20px 0; line-height: 1;">${cgpa.toFixed(2)}</h2>
+          <h3 style="font-size: 2.5rem; font-weight: 800; color: ${cls ? cls.hex : '#6b7280'}; margin-bottom: 40px; text-transform: uppercase;">${cls ? cls.label : 'Unclassified'}</h3>
+          
+          <div style="display: flex; justify-content: center; gap: 40px; margin-bottom: 60px; font-size: 1.2rem; color: #374151;">
+            <div style="border-top: 2px solid #e5e7eb; padding-top: 10px;"><strong>Total Credits:</strong> ${totalCredits}</div>
+            <div style="border-top: 2px solid #e5e7eb; padding-top: 10px;"><strong>Total Courses:</strong> ${totalCourses}</div>
+            <div style="border-top: 2px solid #e5e7eb; padding-top: 10px;"><strong>Semesters Completed:</strong> ${savedSemesters.length}</div>
+          </div>
+          
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 60px;">
+            <div style="text-align: left;">
+              <p style="font-size: 1rem; color: #6b7280; margin-bottom: 5px;">Date of Issue</p>
+              <p style="font-size: 1.2rem; font-weight: 600; color: #111827;">${date}</p>
+            </div>
+            <div style="text-align: right;">
+              <div style="width: 150px; height: 2px; background: #111827; margin-bottom: 10px; margin-left: auto;"></div>
+              <p style="font-size: 1.2rem; font-weight: 600; color: #111827;">FUTA CGPA System</p>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      const nav = document.getElementById('mobile-nav');
+      const overlay = document.getElementById('nav-overlay');
+      if (nav && overlay) {
+        nav.classList.remove('open');
+        overlay.classList.remove('open');
+      }
+
+      setTimeout(() => window.print(), 100);
+      return;
+    }
 
     // FAQ toggle
     if (t.closest('.faq-toggle')) {
@@ -507,7 +569,10 @@ function nextTutorialStep() {
 
 function endTutorialTour() {
   if(tutOverlay) tutOverlay.classList.remove('active');
-  if(tutSpotlight) tutSpotlight.style.opacity = '0';
+  if(tutSpotlight) {
+    tutSpotlight.style.opacity = '0';
+    tutSpotlight.style.visibility = 'hidden';
+  }
   if(tutTooltip) {
     tutTooltip.classList.remove('tt-animate');
     tutTooltip.classList.add('tt-exit');
@@ -529,6 +594,7 @@ function showTutorialStep() {
     
     // Position Spotlight
     tutSpotlight.style.opacity = '1';
+    tutSpotlight.style.visibility = 'visible';
     tutSpotlight.style.width = (rect.width + padding * 2) + 'px';
     tutSpotlight.style.height = (rect.height + padding * 2) + 'px';
     tutSpotlight.style.left = (rect.left - padding) + 'px';
