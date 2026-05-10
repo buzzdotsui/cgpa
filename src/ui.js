@@ -211,7 +211,29 @@ export function renderAnalytics() {
 }
 
 /* ── GPA Projector ── */
-export function renderProjector() {
+export function renderProjector(semesters) {
+  // Find unsaved semesters
+  const unsavedSemesters = semesters.filter(s => !s.saved);
+  let unitsInputsHTML = '';
+  
+  if (unsavedSemesters.length === 0) {
+    unitsInputsHTML = `<p style="color:var(--success);font-weight:600;font-size:0.9rem;text-align:center">All 10 semesters saved! You have completed your program.</p>`;
+  } else {
+    unsavedSemesters.forEach(s => {
+      const idx = semesters.indexOf(s);
+      const name = SEMESTER_NAMES[idx];
+      unitsInputsHTML += `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;border-bottom:1px solid var(--border-subtle);padding-bottom:12px">
+          <label style="font-size:.85rem;color:var(--text-secondary);font-weight:600">${name}</label>
+          <div style="display:flex;align-items:center;gap:8px">
+            <input class="course-input goal-sem-units" type="number" data-idx="${idx}" min="1" max="30" value="20" style="width:70px;text-align:center;padding:8px"/>
+            <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase">Units</span>
+          </div>
+        </div>
+      `;
+    });
+  }
+
   return `
   <section id="projector" class="reveal" style="padding:40px 0 20px">
     <div class="container" id="tut-projector">
@@ -220,26 +242,33 @@ export function renderProjector() {
           <i data-lucide="target" style="width:20px;height:20px;color:var(--warning)"></i>
         </div>
         <div>
-          <h2 class="section-title">CGPA Projector</h2>
-          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:2px">Model your future CGPA with target scores</p>
+          <h2 class="section-title">Target CGPA Goal Planner</h2>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:2px">Find out what grades you need to hit your dream CGPA.</p>
         </div>
       </div>
-      <div class="glass-md" style="border-radius:var(--radius-2xl);padding:32px;box-shadow:var(--shadow-card)">
-        <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:24px;line-height:1.6">Enter your expected GPA and the total credit units for your next semester to see how it will affect your overall Cumulative GPA.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end">
-          <div>
-            <label style="font-size:.8rem;color:var(--text-muted);font-weight:600;margin-bottom:8px;display:block;text-transform:uppercase;letter-spacing:0.05em">Target GPA</label>
-            <input class="course-input" type="number" id="proj-gpa" min="0" max="5" step="0.01" placeholder="e.g. 4.50" style="font-size:1.1rem;font-weight:600"/>
-          </div>
-          <div>
-            <label style="font-size:.8rem;color:var(--text-muted);font-weight:600;margin-bottom:8px;display:block;text-transform:uppercase;letter-spacing:0.05em">Planned Credits</label>
-            <input class="course-input" type="number" id="proj-credits" min="1" max="30" placeholder="e.g. 18" style="font-size:1.1rem;font-weight:600"/>
-          </div>
-          <button class="btn-primary" id="proj-calc-btn" style="padding:12px 24px;border-radius:var(--radius-lg)">
-            <i data-lucide="calculator" style="width:16px;height:16px"></i> Calculate
-          </button>
+      
+      <div class="glass-md" style="border-radius:var(--radius-2xl);padding:32px;box-shadow:var(--shadow-card);max-width:600px">
+        <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:24px;line-height:1.6">Enter your <strong>Dream CGPA</strong> below. We've automatically detected your remaining semesters and pre-filled them with an average of 20 units. You can adjust the exact units for each semester manually.</p>
+        
+        <div style="margin-bottom:24px">
+          <label style="font-size:.8rem;color:var(--text-muted);font-weight:600;margin-bottom:8px;display:block;text-transform:uppercase;letter-spacing:0.05em">Dream CGPA</label>
+          <input class="course-input" type="number" id="goal-cgpa" min="0" max="5" step="0.01" placeholder="e.g. 4.50" style="font-size:1.2rem;font-weight:700;width:100%;max-width:200px"/>
         </div>
-        <div id="proj-result" class="proj-result" style="margin-top:24px"></div>
+        
+        <div style="margin-bottom:24px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h4 style="font-size:0.85rem;font-weight:700;color:var(--text-primary);text-transform:uppercase;letter-spacing:0.05em">Remaining Semesters</h4>
+            <span class="badge" style="background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-border)">${unsavedSemesters.length} Left</span>
+          </div>
+          <div id="goal-units-container">
+            ${unitsInputsHTML}
+          </div>
+        </div>
+
+        <button class="btn-primary" id="goal-calc-btn" style="width:100%;justify-content:center;padding:14px;border-radius:var(--radius-lg);background:var(--success);color:#fff" ${unsavedSemesters.length === 0 ? 'disabled' : ''}>
+          <i data-lucide="target" style="width:18px;height:18px"></i> Calculate Required GPA
+        </button>
+        <div id="goal-result" class="proj-result" style="margin-top:24px"></div>
       </div>
     </div>
   </section>`;

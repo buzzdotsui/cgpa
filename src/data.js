@@ -31,10 +31,7 @@ export const FAQS = [
     q: 'What CGPA is required to graduate with a First Class?', 
     a: 'In the standard Nigerian 5.0 grading system used by FUTA and most universities, you need a minimum CGPA of 4.50 to graduate with First Class Honours. Second Class Upper is 3.50 - 4.49, Second Class Lower is 2.40 - 3.49, and Third Class is 1.50 - 2.39.' 
   },
-  { 
-    q: 'How can I predict my future CGPA?', 
-    a: 'Use our built-in GPA Projector! Simply input your target GPA and the total credit units for your upcoming semester. The projector will analyze your currently saved data and instantly calculate what your new CGPA will be, helping you set realistic goals.' 
-  },
+
   { 
     q: 'Is this calculator accurate for my university?', 
     a: 'Yes, absolutely. This calculator strictly adheres to the standard 5-point grading system approved by the National Universities Commission (NUC). It is perfectly accurate for FUTA, UNILAG, UI, OAU, UNIBEN, and almost all other Nigerian universities.' 

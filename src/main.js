@@ -233,7 +233,7 @@ function render() {
     </section>
     ${renderStickyBar()}
     ${renderAnalytics()}
-    ${renderProjector()}
+    ${renderProjector(semesters)}
     ${renderFAQ()}
     ${renderFooter()}
     ${renderTutorial()}
@@ -482,6 +482,60 @@ function bindEvents() {
         </div>`;
       return;
     }
+
+    // Goal calculate
+    if (t.closest('#goal-calc-btn')) {
+      const targetCGPA = parseFloat(document.getElementById('goal-cgpa').value);
+      
+      // Calculate remaining units from all dynamic inputs
+      const unitInputs = document.querySelectorAll('.goal-sem-units');
+      let remainingUnits = 0;
+      unitInputs.forEach(input => {
+        remainingUnits += parseInt(input.value) || 0;
+      });
+
+      if (!targetCGPA || remainingUnits <= 0 || targetCGPA > 5 || targetCGPA < 0) {
+        showToast('Enter valid dream CGPA (0-5) and ensure remaining units are greater than 0.', 'error');
+        return;
+      }
+      
+      const currentQP = semesters.reduce((sum, s) => {
+        if (!s.saved) return sum;
+        return sum + s.courses.reduce((a, c) => a + ((parseInt(c.units) || 0) * GRADE_POINTS[c.grade || 'F']), 0);
+      }, 0);
+      const currentCU = getTotalCredits();
+      
+      const requiredTotalQP = targetCGPA * (currentCU + remainingUnits);
+      const requiredFutureQP = requiredTotalQP - currentQP;
+      const requiredAverageGPA = requiredFutureQP / remainingUnits;
+      
+      const result = document.getElementById('goal-result');
+      result.className = 'proj-result show';
+      
+      if (requiredAverageGPA > 5.0) {
+        result.innerHTML = `
+          <div class="highlight-box" style="padding:20px;background:var(--danger-bg);border-color:var(--danger)">
+            <p style="color:var(--danger);font-weight:600;font-size:1.1rem;margin-bottom:4px">Mathematically Impossible!</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary)">You would need a GPA of <strong>${requiredAverageGPA.toFixed(2)}</strong>, which is above the 5.0 maximum.</p>
+          </div>`;
+      } else if (requiredAverageGPA < 0) {
+        result.innerHTML = `
+          <div class="highlight-box" style="padding:20px;background:var(--success-bg);border-color:var(--success)">
+            <p style="color:var(--success);font-weight:600;font-size:1.1rem;margin-bottom:4px">Goal Already Secured!</p>
+            <p style="font-size:0.85rem;color:var(--text-secondary)">Even if you fail everything (0.0 GPA), your CGPA will not drop below your target.</p>
+          </div>`;
+      } else {
+        result.innerHTML = `
+          <div class="highlight-box" style="padding:20px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+              <span class="stat-num gradient-text" style="font-size:2rem">${requiredAverageGPA.toFixed(2)}</span>
+              <span class="badge" style="background:var(--success-bg);border:1px solid var(--success);color:var(--success)">Required GPA</span>
+            </div>
+            <p style="font-size:.8rem;color:var(--text-secondary)">You need to average exactly <strong>${requiredAverageGPA.toFixed(2)} GPA</strong> across your remaining ${remainingUnits} units to achieve a ${targetCGPA.toFixed(2)} CGPA.</p>
+          </div>`;
+      }
+      return;
+    }
   });
 
   // Input changes (event delegation)
@@ -588,17 +642,32 @@ function showTutorialStep() {
   // Scroll to target smoothly
   target.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-  setTimeout(() => {
+    setTimeout(() => {
     const rect = target.getBoundingClientRect();
-    const padding = 16;
+    const padding = window.innerWidth < 640 ? 6 : 16;
     
-    // Position Spotlight
+    // Position Spotlight, keeping it within bounds
     tutSpotlight.style.opacity = '1';
     tutSpotlight.style.visibility = 'visible';
-    tutSpotlight.style.width = (rect.width + padding * 2) + 'px';
-    tutSpotlight.style.height = (rect.height + padding * 2) + 'px';
-    tutSpotlight.style.left = (rect.left - padding) + 'px';
-    tutSpotlight.style.top = (rect.top - padding) + 'px';
+    
+    let spotLeft = rect.left - padding;
+    let spotWidth = rect.width + padding * 2;
+    let spotTop = rect.top - padding;
+    let spotHeight = rect.height + padding * 2;
+    
+    // Prevent horizontal overflow
+    if (spotLeft < 0) {
+      spotWidth += spotLeft; // Reduce width by overflow amount
+      spotLeft = 0;
+    }
+    if (spotLeft + spotWidth > window.innerWidth) {
+      spotWidth = window.innerWidth - spotLeft;
+    }
+    
+    tutSpotlight.style.left = spotLeft + 'px';
+    tutSpotlight.style.width = spotWidth + 'px';
+    tutSpotlight.style.top = spotTop + 'px';
+    tutSpotlight.style.height = spotHeight + 'px';
 
     // Build Tooltip HTML
     let dotsHtml = '<div class="tt-dots">';
@@ -628,27 +697,34 @@ function showTutorialStep() {
     tutTooltip.classList.remove('tt-exit');
     tutTooltip.classList.add('tt-animate');
     
+    // Horizontally center with target
+    let tooltipWidth = Math.min(380, window.innerWidth - 32);
+    let leftPos = rect.left + (rect.width / 2) - (tooltipWidth / 2);
+    // Keep it within screen bounds
+    leftPos = Math.max(16, Math.min(window.innerWidth - tooltipWidth - 16, leftPos));
+    tutTooltip.style.left = leftPos + 'px';
+    
+    // Clear any previous centering margins
+    tutTooltip.style.marginTop = '0px';
+    tutTooltip.style.marginLeft = '0px';
+
     // Attempt to position it below or above the target
     const spaceBelow = window.innerHeight - rect.bottom;
     const ttHeight = 220; // approximate
     
-    if (spaceBelow > ttHeight + 40) {
-      tutTooltip.style.top = (rect.bottom + padding + 20) + 'px';
-    } else if (rect.top > ttHeight + 40) {
-      tutTooltip.style.top = (rect.top - padding - ttHeight - 20) + 'px';
+    if (spaceBelow > ttHeight + 20) {
+      // Put below
+      tutTooltip.style.top = (rect.bottom + padding + 15) + 'px';
+    } else if (rect.top > ttHeight + 20) {
+      // Put above
+      tutTooltip.style.top = (rect.top - padding - ttHeight - 15) + 'px';
     } else {
-      // center it if not enough space
+      // If not enough space (e.g. huge target on mobile), center it fixed on screen
       tutTooltip.style.top = '50%';
-      tutTooltip.style.transform = 'translate(-50%, -50%)';
       tutTooltip.style.left = '50%';
-      return;
+      tutTooltip.style.marginTop = '-110px'; 
+      tutTooltip.style.marginLeft = -(tooltipWidth / 2) + 'px';
     }
-    
-    // horizontally center with target
-    let tooltipWidth = Math.min(380, window.innerWidth - 32);
-    let leftPos = rect.left + (rect.width / 2) - (tooltipWidth / 2);
-    leftPos = Math.max(16, Math.min(window.innerWidth - tooltipWidth - 16, leftPos));
-    tutTooltip.style.left = leftPos + 'px';
 
     if (window.lucide) lucide.createIcons();
   }, 400); // Wait for scroll
