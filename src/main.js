@@ -579,8 +579,9 @@ function showTutorialStep() {
     }
     
     // horizontally center with target
-    let leftPos = rect.left + (rect.width / 2) - 190; // 190 is half of 380 max-width
-    leftPos = Math.max(16, Math.min(window.innerWidth - 396, leftPos));
+    let tooltipWidth = Math.min(380, window.innerWidth - 32);
+    let leftPos = rect.left + (rect.width / 2) - (tooltipWidth / 2);
+    leftPos = Math.max(16, Math.min(window.innerWidth - tooltipWidth - 16, leftPos));
     tutTooltip.style.left = leftPos + 'px';
 
     if (window.lucide) lucide.createIcons();
