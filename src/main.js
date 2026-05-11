@@ -734,12 +734,25 @@ function showTutorialStep() {
    INIT
    ══════════════════════════════════════ */
 function init() {
+  // Prevent scrolling while loader is active
+  document.body.style.overflow = 'hidden';
+
   setTheme(getTheme());
   initState();
   pageLoadAnimation();
   render();
   bindEvents();
   initParticles();
+
+  // Handle initial splash loader (3 seconds)
+  setTimeout(() => {
+    const loader = document.getElementById('initial-loader');
+    if (loader) {
+      loader.classList.add('fade-out');
+      document.body.style.overflow = '';
+      setTimeout(() => loader.remove(), 600);
+    }
+  }, 3000);
 
   // Show welcome if first time
   setTimeout(() => {
