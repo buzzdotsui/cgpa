@@ -96,7 +96,7 @@ export function renderDashboard(semesters, cgpa, totalCredits, totalCourses, act
             <span style="font-size:.8rem;color:var(--text-muted);font-weight:500">Total Credits</span>
           </div>
           <div class="stat-num" style="font-size:2.8rem;color:var(--text-primary)" id="credits-display">${totalCredits}</div>
-          <p style="font-size:.8rem;color:var(--text-muted);margin-top:12px">${semesters.filter(s=>s.saved).length} semesters saved</p>
+          <p style="font-size:.8rem;color:var(--text-muted);margin-top:12px">${semesters.filter(s => s.saved).length} semesters saved</p>
         </div>
         <div class="glass card-3d" style="border-radius:var(--radius-xl);padding:24px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
@@ -146,14 +146,14 @@ export function renderTabs(semesters, activeSem) {
 export function renderCourseTable(semester, semIndex) {
   let rows = '';
   semester.courses.forEach((c, i) => {
-    const gradeOpts = ['A','B','C','D','E','F'].map(g =>
-      `<option value="${g}" ${c.grade===g?'selected':''}>${g}</option>`
+    const gradeOpts = ['A', 'B', 'C', 'D', 'E', 'F'].map(g =>
+      `<option value="${g}" ${c.grade === g ? 'selected' : ''}>${g}</option>`
     ).join('');
     rows += `
     <div class="course-row fade-in" style="display:grid;grid-template-columns:1fr 80px 80px 90px 44px;gap:12px;align-items:center;padding:12px 16px" data-idx="${i}">
       <input class="course-input" type="text" placeholder="Course Code (e.g. CSC 101)" value="${escHtml(c.name)}" data-field="name" data-ci="${i}"/>
-      <input class="course-input" type="number" min="1" max="12" placeholder="Units" value="${c.units||''}" data-field="units" data-ci="${i}" style="text-align:center;font-weight:600"/>
-      <input class="course-input" type="number" min="0" max="100" placeholder="Score" value="${c.score===null?'':c.score}" data-field="score" data-ci="${i}" style="text-align:center;font-weight:600"/>
+      <input class="course-input" type="number" min="1" max="12" placeholder="Units" value="${c.units || ''}" data-field="units" data-ci="${i}" style="text-align:center;font-weight:600"/>
+      <input class="course-input" type="number" min="0" max="100" placeholder="Score" value="${c.score === null ? '' : c.score}" data-field="score" data-ci="${i}" style="text-align:center;font-weight:600"/>
       <select class="course-input" data-field="grade" data-ci="${i}" style="font-weight:700;color:var(--accent)">${gradeOpts}</select>
       <button class="btn-danger" data-del="${i}" title="Remove Course" style="padding:8px;justify-content:center;border-radius:var(--radius-md)"><i data-lucide="trash-2" style="width:16px;height:16px"></i></button>
     </div>`;
@@ -162,8 +162,8 @@ export function renderCourseTable(semester, semIndex) {
   // Mobile course cards
   let mobileRows = '';
   semester.courses.forEach((c, i) => {
-    const gradeOpts = ['A','B','C','D','E','F'].map(g =>
-      `<option value="${g}" ${c.grade===g?'selected':''}>${g}</option>`
+    const gradeOpts = ['A', 'B', 'C', 'D', 'E', 'F'].map(g =>
+      `<option value="${g}" ${c.grade === g ? 'selected' : ''}>${g}</option>`
     ).join('');
     mobileRows += `
     <div class="glass-md fade-in" style="border-radius:var(--radius-md);padding:16px;margin-bottom:12px;border-left:3px solid var(--accent)" data-idx="${i}">
@@ -172,8 +172,8 @@ export function renderCourseTable(semester, semIndex) {
         <button class="btn-danger" data-del="${i}" title="Remove" style="padding:8px;border-radius:var(--radius-sm)"><i data-lucide="trash-2" style="width:16px;height:16px"></i></button>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
-        <div><label style="font-size:.7rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:6px;display:block">Units</label><input class="course-input" type="number" min="1" max="12" value="${c.units||''}" data-field="units" data-ci="${i}" style="text-align:center;font-weight:600"/></div>
-        <div><label style="font-size:.7rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:6px;display:block">Score</label><input class="course-input" type="number" min="0" max="100" value="${c.score===null?'':c.score}" data-field="score" data-ci="${i}" style="text-align:center;font-weight:600"/></div>
+        <div><label style="font-size:.7rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:6px;display:block">Units</label><input class="course-input" type="number" min="1" max="12" value="${c.units || ''}" data-field="units" data-ci="${i}" style="text-align:center;font-weight:600"/></div>
+        <div><label style="font-size:.7rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:6px;display:block">Score</label><input class="course-input" type="number" min="0" max="100" value="${c.score === null ? '' : c.score}" data-field="score" data-ci="${i}" style="text-align:center;font-weight:600"/></div>
         <div><label style="font-size:.7rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:6px;display:block">Grade</label><select class="course-input" data-field="grade" data-ci="${i}" style="font-weight:700;color:var(--accent)">${gradeOpts}</select></div>
       </div>
     </div>`;
@@ -215,7 +215,7 @@ export function renderProjector(semesters) {
   // Find unsaved semesters
   const unsavedSemesters = semesters.filter(s => !s.saved);
   let unitsInputsHTML = '';
-  
+
   if (unsavedSemesters.length === 0) {
     unitsInputsHTML = `<p style="color:var(--success);font-weight:600;font-size:0.9rem;text-align:center">All 10 semesters saved! You have completed your program.</p>`;
   } else {
@@ -344,7 +344,7 @@ export function renderFooter() {
             <a href="https://github.com/buzzdotsui" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-medium);color:var(--text-muted);transition:all 0.3s cubic-bezier(.4,0,.2,1)" onmouseover="this.style.color='var(--text-primary)';this.style.borderColor='var(--border-focus)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border-medium)';this.style.transform='translateY(0)';this.style.boxShadow='none'" title="GitHub">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             </a>
-            <a href="https://linkedin.com/testimony-owolabi" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-medium);color:var(--text-muted);transition:all 0.3s cubic-bezier(.4,0,.2,1)" onmouseover="this.style.color='#0a66c2';this.style.borderColor='#0a66c2';this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px rgba(10,102,194,0.2)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border-medium)';this.style.transform='translateY(0)';this.style.boxShadow='none'" title="LinkedIn">
+            <a href="https://linkedin.com/in/testimony-owolabi" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-medium);color:var(--text-muted);transition:all 0.3s cubic-bezier(.4,0,.2,1)" onmouseover="this.style.color='#0a66c2';this.style.borderColor='#0a66c2';this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px rgba(10,102,194,0.2)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border-medium)';this.style.transform='translateY(0)';this.style.boxShadow='none'" title="LinkedIn">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
             <a href="https://testimonyowolabi.pages.dev" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border-medium);color:var(--text-muted);transition:all 0.3s cubic-bezier(.4,0,.2,1)" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px var(--accent-glow)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border-medium)';this.style.transform='translateY(0)';this.style.boxShadow='none'" title="Portfolio Website">
